@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Timetable & Substitution</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><b>Timetable Desk</b><span>Dynamic scheduling and emergency substitution</span></div>
+  <nav id="nav">
+    <button data-tab="overview" class="on">Overview</button>
+    <button data-tab="setup">Setup</button>
+    <button data-tab="timetable">Timetable</button>
+    <button data-tab="sub">Emergency</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-overview" class="tab on">
+    <div id="stats" class="stats"></div>
+    <div class="two">
+      <div class="card"><h2>Faculty workload</h2><div id="load"></div></div>
+      <div class="card"><h2>Recent substitutions</h2><div id="recent"></div></div>
+    </div>
+  </section>
+
+  <section id="tab-setup" class="tab">
+    <div class="card">
+      <div class="grid">
+        <div>
+          <h3>Faculty</h3>
+          <div class="row"><input id="fName" placeholder="Name"><input id="fDept" placeholder="Department"></div>
+          <div class="row"><input id="fAvail" placeholder="Available slots e.g. MON, TUE-2 (blank = always)"><button id="addFaculty">Add faculty</button></div>
+          <div class="chips" id="facultyList"></div>
+        </div>
+        <div>
+          <h3>Rooms</h3>
+          <div class="row"><input id="rName" placeholder="Room name"><input id="rCap" type="number" min="1" placeholder="Capacity"><select id="rType"><option>Lecture</option><option>Lab</option></select></div>
+          <div class="row"><button id="addRoom">Add room</button></div>
+          <div class="chips" id="roomList"></div>
+        </div>
+        <div>
+          <h3>Courses</h3>
+          <div class="row"><input id="cCode" placeholder="Code"><input id="cName" placeholder="Course name"><select id="cFaculty"></select></div>
+          <div class="row"><input id="cSection" placeholder="Section e.g. CSE 3A"><input id="cStudents" type="number" min="1" placeholder="Students"><input id="cHours" type="number" min="1" max="30" placeholder="Hours/week"><select id="cType"><option>Lecture</option><option>Lab</option></select></div>
+          <div class="row"><button id="addCourse">Add course</button></div>
+          <div class="chips" id="courseList"></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:18px">
+        <button id="generate" class="primary">Generate timetable</button>
+        <button id="reset">Reset sample data</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-timetable" class="tab">
+    <div class="card">
+      <div class="row">
+        <select id="viewBy"><option value="section">By section</option><option value="faculty">By faculty</option><option value="room">By room</option></select>
+        <select id="viewItem"></select>
+        <button id="print" style="flex:0 0 auto">Print</button>
+      </div>
+      <h2 id="ttTitle"></h2>
+      <div class="tt-wrap" id="tt"></div>
+      <div class="legend">
+        <span><i style="background:#dfe9fb"></i>Regular class</span>
+        <span><i style="background:#fff1d6"></i>Substitute</span>
+        <span><i style="background:#fde4e6"></i>Cancelled</span>
+        <span><i style="background:repeating-linear-gradient(45deg,#fff,#fff 3px,#fde4e6 3px,#fde4e6 6px);border:1px solid #d8dee9"></i>Faculty absent</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-sub" class="tab">
+    <div class="card">
+      <h2>Report an absence</h2>
+      <div class="row">
+        <select id="aFac"></select><select id="aDay"></select>
+        <select id="aFrom"></select><select id="aTo"></select>
+        <input id="aWhy" placeholder="Reason (optional)">
+        <button id="findSub" class="danger" style="flex:0 0 auto">Find substitutes</button>
+      </div>
+    </div>
+    <div class="card" id="plan" hidden>
+      <h2>Proposed cover</h2>
+      <div id="planBody"></div>
+      <div class="row" style="margin-top:10px"><button id="applyAll" class="primary">Confirm substitutions</button><button id="cancelPlan">Discard</button></div>
+    </div>
+    <div class="card">
+      <h2>Substitution log</h2>
+      <div id="log"></div>
+      <div class="row" style="margin-top:10px"><button id="copyNotice">Copy notice</button><button id="clearWeek">Reset week</button></div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
